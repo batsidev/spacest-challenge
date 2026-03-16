@@ -1,0 +1,32 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider     = "prisma-client"
+  output       = "./generated"
+  moduleFormat = "esm"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Orders {
+  id                  String      @id @unique @default(uuid())
+  description         String      @db.VarChar(40)
+  product             String      @db.VarChar(40)
+  price               String      @unique @db.VarChar(40)
+  status              OrderStatus
+  lastWebhookSequence Int?
+  lastWebhookAt       DateTime?
+  createdAt           DateTime    @default(now())
+  updatedAt           DateTime    @updatedAt
+}
+
+enum OrderStatus {
+  PENDING
+  PAID
+  FAILED
+}
